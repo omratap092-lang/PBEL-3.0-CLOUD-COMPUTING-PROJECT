@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura | AI-Driven Investment Planner</title>
+    <meta name="description" content="AI-driven personalized investment planning & wealth projections utilizing Monte Carlo simulations and advanced modern portfolios.">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-area">
+                <div class="logo-orb"></div>
+                <div class="logo-text">
+                    <h1>Aura</h1>
+                    <span>AI Investment Advisor</span>
+                </div>
+            </div>
+            
+            <!-- Real-time simulated ticker tape -->
+            <div class="ticker-tape">
+                <div class="ticker-track" id="tickerTrack">
+                    <!-- Dynamic Ticker Elements will be injected here -->
+                    <div class="ticker-item"><span class="ticker-sym">S&P 500</span><span class="ticker-val">5,420.50</span><span class="ticker-chg pos">+0.32%</span></div>
+                    <div class="ticker-item"><span class="ticker-sym">NASDAQ</span><span class="ticker-val">18,650.25</span><span class="ticker-chg pos">+0.45%</span></div>
+                    <div class="ticker-item"><span class="ticker-sym">BTC/USD</span><span class="ticker-val">68,450.00</span><span class="ticker-chg neg">-1.12%</span></div>
+                    <div class="ticker-item"><span class="ticker-sym">GOLD</span><span class="ticker-val">2,342.10</span><span class="ticker-chg pos">+0.15%</span></div>
+                    <div class="ticker-item"><span class="ticker-sym">US 10Y BOND</span><span class="ticker-val">4.215%</span><span class="ticker-chg neg">-0.05%</span></div>
+                </div>
+            </div>
+
+            <!-- Settings -->
+            <button class="settings-btn" id="openSettingsBtn" aria-label="Open Settings" title="Configure Gemini API Key">
+                <i data-lucide="settings"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="dashboard-grid">
+        
+        <!-- Left Side: Inputs & Setup -->
+        <section class="left-panel">
+            <!-- Profile Setup Card -->
+            <div class="glass-card panel-card" id="profileCard">
+                <div class="card-header">
+                    <i data-lucide="user" class="header-icon cyan"></i>
+                    <h2>Personal Profile</h2>
+                </div>
+                <div class="card-body">
+                    <div class="form-group inline-group">
+                        <div class="form-field">
+                            <label for="ageInput">Your Age</label>
+                            <div class="range-value-container">
+                                <input type="range" id="ageInput" min="18" max="80" value="30">
+                                <span class="range-display" id="ageDisplay">30 y/o</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="goalInput">Financial Goal</label>
+                        <select id="goalInput" class="custom-select">
+                            <option value="Wealth Accumulation">General Wealth Accumulation</option>
+                            <option value="Retirement Target">Early Retirement Planning</option>
+                            <option value="Home Purchase">Property / Home Downpayment</option>
+                            <option value="Education Fund">Child Higher Education Fund</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Risk Tolerance</label>
+                        <div class="risk-selector">
+                            <input type="radio" id="riskCons" name="riskTolerance" value="conservative">
+                            <label for="riskCons" class="risk-btn">
+                                <i data-lucide="shield-check"></i>
+                                <span>Conservative</span>
+                            </label>
+
+                            <input type="radio" id="riskMod" name="riskTolerance" value="moderate" checked>
+                            <label for="riskMod" class="risk-btn">
+                                <i data-lucide="balance-scale"></i>
+                                <span>Moderate</span>
+                            </label>
+
+                            <input type="radio" id="riskAggr" name="riskTolerance" value="aggressive">
+                            <label for="riskAggr" class="risk-btn">
+                                <i data-lucide="zap"></i>
+                                <span>Aggressive</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Investment Metrics Card -->
+            <div class="glass-card panel-card" id="metricsCard">
+                <div class="card-header">
+                    <i data-lucide="dollar-sign" class="header-icon green"></i>
+                    <h2>Funding Strategy</h2>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="depositInput">Initial Investment</label>
+                        <div class="currency-input-wrapper">
+                            <span class="currency-symbol">$</span>
+                            <input type="number" id="depositInput" min="1000" max="10000000" step="500" value="10000">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="savingsInput">Monthly Recurring Contribution</label>
+                        <div class="currency-input-wrapper">
+                            <span class="currency-symbol">$</span>
+                            <input type="number" id="savingsInput" min="0" max="100000" step="50" value="500">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="horizonInput">Investment Horizon</label>
+                        <div class="range-value-container">
+                            <input type="range" id="horizonInput" min="1" max="40" value="15">
+                            <span class="range-display" id="horizonDisplay">15 Years</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portfolio Rebalancer -->
+            <div class="glass-card panel-card" id="rebalancerCard">
+                <div class="card-header">
+                    <i data-lucide="refresh-cw" class="header-icon purple"></i>
+                    <h2>Smart Portfolio Rebalancer</h2>
+                </div>
+                <div class="card-body">
+                    <p class="section-desc">Enter your current assets to check deviations from targets and calculate rebalancing trades.</p>
+                    <div class="rebalance-inputs">
+                        <div class="rebalance-row">
+                            <label>Stocks ($)</label>
+                            <input type="number" id="curStocks" class="rebal-input" value="0">
+                        </div>
+                        <div class="rebalance-row">
+                            <label>Bonds ($)</label>
+                            <input type="number" id="curBonds" class="rebal-input" value="0">
+                        </div>
+                        <div class="rebalance-row">
+                            <label>Real Estate ($)</label>
+                            <input type="number" id="curRE" class="rebal-input" value="0">
+                        </div>
+                        <div class="rebalance-row">
+                            <label>Crypto ($)</label>
+                            <input type="number" id="curCrypto" class="rebal-input" value="0">
+                        </div>
+                        <div class="rebalance-row">
+                            <label>Cash/Gold ($)</label>
+                            <input type="number" id="curCash" class="rebal-input" value="0">
+                        </div>
+                    </div>
+                    <button class="primary-btn secondary-btn" id="calculateRebalanceBtn">
+                        <span>Calculate Adjustments</span>
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+
+                    <div id="rebalanceResults" class="rebalance-results hidden">
+                        <!-- Calculated rebalance output -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Side: Analytics, Projections & Chat -->
+        <section class="right-panel">
+            
+            <!-- Target Asset Allocation & Projection Row -->
+            <div class="analytics-row">
+                <!-- Allocation Card -->
+                <div class="glass-card chart-card">
+                    <div class="card-header">
+                        <i data-lucide="pie-chart" class="header-icon blue"></i>
+                        <h2>Asset Mix Recommendation</h2>
+                    </div>
+                    <div class="chart-content">
+                        <div class="chart-wrapper doughnut-wrapper">
+                            <canvas id="allocationChart"></canvas>
+                        </div>
+                        <div class="allocation-details" id="allocationDetails">
+                            <!-- Explanations populated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulation/Projection Card -->
+                <div class="glass-card chart-card projection-card">
+                    <div class="card-header">
+                        <i data-lucide="trending-up" class="header-icon green"></i>
+                        <h2>Monte Carlo Wealth Projection</h2>
+                    </div>
+                    <div class="chart-content">
+                        <div class="chart-wrapper line-wrapper">
+                            <canvas id="projectionChart"></canvas>
+                        </div>
+                        <div class="projection-stats">
+                            <div class="stat-box optimistic">
+                                <span class="stat-label">Optimistic (90th%)</span>
+                                <span class="stat-val" id="statOpt">$0</span>
+                            </div>
+                            <div class="stat-box median">
+                                <span class="stat-label">Median (50th%)</span>
+                                <span class="stat-val" id="statMed">$0</span>
+                            </div>
+                            <div class="stat-box pessimistic">
+                                <span class="stat-label">Conservative (10th%)</span>
+                                <span class="stat-val" id="statPes">$0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Advisor Chat Box -->
+            <div class="glass-card chat-card flex-grow-card">
+                <div class="card-header chat-header-layout">
+                    <div class="advisor-info">
+                        <div class="avatar-glow">A</div>
+                        <div>
+                            <h2>Aura Financial Advisor</h2>
+                            <span class="status-indicator online">Gemini Active</span>
+                        </div>
+                    </div>
+                    <button class="clear-chat-btn" id="clearChatBtn" title="Clear Conversation">
+                        <i data-lucide="trash-2"></i>
+                    </button>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message system-message">
+                        <p>👋 Hello, I'm Aura! I've loaded your profile and asset allocation details. Ask me anything about this strategy, the risks involved, or how you should start.</p>
+                    </div>
+                </div>
+
+                <!-- Quick Prompts suggestions -->
+                <div class="quick-prompts">
+                    <button class="qp-btn">Explain the risk profile</button>
+                    <button class="qp-btn">How should I start investing?</button>
+                    <button class="qp-btn">What is Monte Carlo simulation?</button>
+                </div>
+
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="Ask Aura a financial question..." autocomplete="off">
+                    <button class="send-chat-btn" id="sendChatBtn" aria-label="Send Message">
+                        <i data-lucide="send"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Settings Modal (Gemini API Configuration) -->
+    <div class="modal-overlay hidden" id="settingsModal">
+        <div class="glass-card modal-container">
+            <div class="modal-header">
+                <h2>API Key Configuration</h2>
+                <button class="close-modal-btn" id="closeSettingsBtn"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <p>This Investment Planner utilizes **Gemini API** for adaptive, dynamic financial advice. Set your key to unlock open conversations.</p>
+                <div class="form-group api-key-form">
+                    <label for="apiKeyInput">Gemini API Key</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="apiKeyInput" placeholder="AIzaSy...">
+                        <button class="toggle-password-btn" id="toggleApiVisibleBtn">
+                            <i data-lucide="eye" id="eyeIcon"></i>
+                        </button>
+                    </div>
+                    <span class="api-help-text">Your key is stored securely in your browser's local storage and is only sent directly to your local FastAPI backend.</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="primary-btn secondary-btn" id="cancelSettingsBtn">Clear Key</button>
+                <button class="primary-btn" id="saveSettingsBtn">Save Configuration</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Initialization and Main script -->
+    <script src="app.js"></script>
+</body>
+</html>
